@@ -148,6 +148,15 @@ Deployed on **Render** as a Node web service:
 > the service restarts or redeploys. That's fine for an MVP demo; for real use you'd attach a
 > persistent disk or migrate to PostgreSQL.
 
+## CI/CD
+
+GitHub Actions runs the full test suite (Jest + Supertest) on every push and pull request,
+so regressions are caught before they reach `main`. Jest fails the run if coverage drops
+below 80%, which keeps test coverage from silently slipping. When a change merges to
+`main`, Render rebuilds and redeploys the application automatically — there are no manual
+deploy steps. Together, the automated tests and automated deployment give a fast, repeatable
+path from a code change to a live, verified release.
+
 ## Known limitations
 
 - The audit write is fire-and-forget, so a failed write wouldn't be reported anywhere.
